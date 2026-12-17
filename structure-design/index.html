@@ -253,7 +253,7 @@
   <span class="nav-title">Load Bearing Structure</span>
   <div class="nav-right">
     <button id="theme-toggle" class="theme-toggle" aria-label="Toggle dark mode"><span id="theme-icon">☾</span></button>
-    <span class="nav-num">04 / 06</span>
+    <span class="nav-num">04 / 07</span>
   </div>
 </nav>
 
@@ -261,27 +261,27 @@
 <div id="hero">
   <div class="hero-meta">
     <span class="hero-num">Project 04</span>
-    <span class="hero-tag">FEA</span>
-    <span class="hero-tag">SolidWorks</span>
+    <span class="hero-tag">Sheet Metal</span>
+    <span class="hero-tag">Hand Calculations</span>
     <span class="hero-tag">Fabrication</span>
   </div>
   <h1 class="hero-title">Design & Manufacturing of a<br><em>Load Bearing Structure</em></h1>
   <div class="hero-bottom">
     <p class="hero-summary">
-      End-to-end design, fabrication and physical load testing of a minimal-material aluminium truss structure — using <strong>topology optimisation and FEA</strong> to eliminate dead weight while maintaining structural integrity under dynamic load.
+      A small tower folded by hand from a <strong>single A4 sheet of aluminium</strong> 0.1 mm thick, held together with only a little glue and tape. In the course test it held <strong>1360 times its own weight</strong>.
     </p>
     <div class="hero-stats">
       <div class="stat-item">
-        <span class="stat-val">1360</span>
-        <span class="stat-label">Times its own weight held</span>
+        <span class="stat-val">1 × A4</span>
+        <span class="stat-label">Aluminium sheet used</span>
       </div>
       <div class="stat-item">
-        <span class="stat-val">−15%</span>
-        <span class="stat-label">Weight vs. baseline</span>
+        <span class="stat-val">1360×</span>
+        <span class="stat-label">Its own weight held</span>
       </div>
       <div class="stat-item">
-        <span class="stat-val">−25%</span>
-        <span class="stat-label">Mass via cutouts</span>
+        <span class="stat-val">380 N</span>
+        <span class="stat-label">Calculated column buckling load</span>
       </div>
     </div>
   </div>
@@ -290,8 +290,8 @@
 <!-- HERO IMAGE -->
 <div class="w" style="padding-top:3rem; padding-bottom:3rem; border-bottom:1px solid var(--line)">
   <div class="img-block reveal">
-    <img src="images/thumb_load.png" alt="The final fabricated structure undergoing stress testing">
-    <div class="img-caption">Fig. 1 — The final fabricated structure undergoing physical stress testing</div>
+    <img src="images/thumb_load.png" alt="The finished aluminium tower holding a paperback book">
+    <div class="img-caption">Fig. 1 — The finished tower holding a book during a first, uneven loading</div>
   </div>
 </div>
 
@@ -301,8 +301,8 @@
     <div class="section-row">
       <div class="section-label">Objective</div>
       <div class="prose reveal">
-        <p>To design and fabricate a load-bearing structure capable of supporting a specific weight while <strong>minimising the structure's own mass</strong> — adhering to strict material constraints and geometric limitations.</p>
-        <p>The primary constraint was the <strong>strength-to-weight ratio</strong>. With a limited material budget, the structure had to resist dynamic loads without buckling. The key insight was identifying zero-force members in the truss and eliminating them — saving weight without compromising integrity.</p>
+        <p>The task was to build a tower from one A4 sheet of aluminium that was <strong>as tall as possible and could carry as much load as possible</strong>, using the sheet metal forming methods taught in the course.</p>
+        <p>This was a three-person project with Rameen Khan and Oluwasayomipe Adeife Osasona for ME 303 at METU.</p>
       </div>
     </div>
   </div>
@@ -316,35 +316,35 @@
       <div class="specs-grid reveal">
         <div class="spec-item">
           <span class="spec-key">CAD Software</span>
-          <span class="spec-val">SolidWorks, Siemens NX 11</span>
+          <span class="spec-val">Siemens NX</span>
         </div>
         <div class="spec-item">
-          <span class="spec-key">FEA Tool</span>
-          <span class="spec-val">SolidWorks Simulation</span>
+          <span class="spec-key">Analysis</span>
+          <span class="spec-val">Hand calculations</span>
         </div>
         <div class="spec-item">
           <span class="spec-key">Material</span>
-          <span class="spec-val">Aluminium Sheet — Al 6061</span>
+          <span class="spec-val">Aluminium sheet, 0.1 mm thick, calculated as Al 1050</span>
         </div>
         <div class="spec-item">
-          <span class="spec-key">Optimisation Method</span>
-          <span class="spec-val">Topology optimisation for weight reduction</span>
+          <span class="spec-key">Shape</span>
+          <span class="spec-val">Tapered, from 5 × 5 cm to 2 × 2 cm</span>
         </div>
         <div class="spec-item">
           <span class="spec-key">Fabrication</span>
-          <span class="spec-val">Laser cutting, bending, manual assembly</span>
+          <span class="spec-val">Folding by hand, with glue and tape at the joints</span>
         </div>
         <div class="spec-item">
-          <span class="spec-key">File Output</span>
-          <span class="spec-val">DXF files for laser cutter</span>
+          <span class="spec-key">Load Platform</span>
+          <span class="spec-val">3D-printed piece to spread the load</span>
         </div>
         <div class="spec-item">
-          <span class="spec-key">Truss Configurations</span>
-          <span class="spec-val">Warren vs. Pratt — comparative analysis</span>
+          <span class="spec-key">Columns</span>
+          <span class="spec-val">Four hollow triangular columns with braces</span>
         </div>
         <div class="spec-item">
-          <span class="spec-key">Failure Mode</span>
-          <span class="spec-val">Buckling (predicted and confirmed by FEA)</span>
+          <span class="spec-key">Failure Modes Considered</span>
+          <span class="spec-val">Buckling, compression and joint failure</span>
         </div>
       </div>
     </div>
@@ -360,29 +360,29 @@
         <div class="step">
           <span class="step-num">1</span>
           <div>
-            <div class="step-title">Conceptual Design</div>
-            <div class="step-desc">Sketched and evaluated multiple truss configurations — <strong>Warren vs. Pratt truss</strong> geometries — analysing member force distributions analytically before committing to a geometry for simulation.</div>
+            <div class="step-title">Shape</div>
+            <div class="step-desc">Chose <strong>hollow triangular columns</strong> because folding the sheet this way makes it much stiffer. The tower narrows towards the top, where the load sits.</div>
           </div>
         </div>
         <div class="step">
           <span class="step-num">2</span>
           <div>
-            <div class="step-title">FEA Stress Analysis</div>
-            <div class="step-desc">Used <strong>SolidWorks Simulation</strong> to identify high-stress concentration areas and potential buckling points under the design load. Stress contours guided material redistribution decisions.</div>
+            <div class="step-title">Failure Checks</div>
+            <div class="step-desc">Looked at buckling, compression and joint failure before building. The calculated buckling load was about <strong>380 N</strong> for a 21 cm column, but we expected the glued and taped joints to be the weak point.</div>
           </div>
         </div>
         <div class="step">
           <span class="step-num">3</span>
           <div>
-            <div class="step-title">Topology Optimisation & Refinement</div>
-            <div class="step-desc">Removed material from low-stress regions by introducing <strong>strategic cutouts</strong>, reducing total mass by 25% while keeping peak stresses below the yield threshold. Zero-force members were eliminated entirely.</div>
+            <div class="step-title">Layout</div>
+            <div class="step-desc">Drew a flat layout so that every column, brace and plate could be cut from the one sheet, along with an assembly drawing of the tower.</div>
           </div>
         </div>
         <div class="step">
           <span class="step-num">4</span>
           <div>
-            <div class="step-title">Fabrication & Assembly</div>
-            <div class="step-desc">Generated <strong>DXF files</strong> for laser cutting from Al 6061 sheet stock. Parts were bent to geometry and assembled using an interlocking joint system, avoiding welding for repeatability and precision.</div>
+            <div class="step-title">Folding & Assembly</div>
+            <div class="step-desc">Folded the parts by hand and turned over the free edges, since thin sheet tears easily where stress concentrates. The joints were then fixed with glue and tape.</div>
           </div>
         </div>
       </div>
@@ -397,12 +397,12 @@
       <div class="section-label">Results</div>
       <div class="results-list">
         <div class="result-item">
-          <span class="result-val">200%</span>
-          <div class="result-desc"><strong>Load capacity exceeded</strong> — the structure successfully held twice the design load before failure, demonstrating a substantial safety margin above specification.</div>
+          <span class="result-val">1360×</span>
+          <div class="result-desc"><strong>The tower held 1360 times its own weight.</strong> The load test was carried out by the course proctors, not by us.</div>
         </div>
         <div class="result-item">
-          <span class="result-val">−15%</span>
-          <div class="result-desc"><strong>Final weight below baseline</strong> — the optimised design was 15% lighter than the initial configuration, achieved entirely through FEA-guided material removal.</div>
+          <span class="result-val">Limits</span>
+          <div class="result-desc"><strong>The test result is not in the report</strong>, which was about the design. The 380 N is a calculated value for one column, so it should not be read as the strength of the whole tower.</div>
         </div>
       </div>
     </div>

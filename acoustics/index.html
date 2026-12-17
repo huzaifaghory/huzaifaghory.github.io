@@ -257,7 +257,7 @@
   <span class="nav-title">Acoustic Bubble Detection</span>
   <div class="nav-right">
     <button id="theme-toggle" class="theme-toggle" aria-label="Toggle dark mode"><span id="theme-icon">☾</span></button>
-    <span class="nav-num">03 / 06</span>
+    <span class="nav-num">03 / 07</span>
   </div>
 </nav>
 
@@ -272,20 +272,20 @@
   <h1 class="hero-title">Acoustic Bubble Detection<br>in <em>Fluid Domains</em></h1>
   <div class="hero-bottom">
     <p class="hero-summary">
-      A numerical model for detecting micro-bubbles in fluid media using <strong>ultrasonic piezoelectric transducers</strong> — correlating bubble scattering cross-section with resonance frequency to identify optimal detection bands.
+      A numerical model of an <strong>ultrasonic bubble detector</strong> in water, with one piezoelectric disc sending and another receiving. The strongest response for bubbles of 1 mm radius and above was near 4.66 MHz, and it grew with bubble size.
     </p>
     <div class="hero-stats">
       <div class="stat-item">
-        <span class="stat-val">0–2</span>
-        <span class="stat-label">µm bubble range</span>
+        <span class="stat-val">4.66 MHz</span>
+        <span class="stat-label">Chosen frequency</span>
       </div>
       <div class="stat-item">
-        <span class="stat-val">FSI</span>
-        <span class="stat-label">Fluid-structure interaction</span>
+        <span class="stat-val">0.5–2 mm</span>
+        <span class="stat-label">Bubble radius</span>
       </div>
       <div class="stat-item">
-        <span class="stat-val">Minnaert</span>
-        <span class="stat-label">Resonance validated</span>
+        <span class="stat-val">37.3 dB</span>
+        <span class="stat-label">Largest voltage change</span>
       </div>
     </div>
   </div>
@@ -294,8 +294,8 @@
 <!-- HERO IMAGE -->
 <div class="w" style="padding-top:3rem; padding-bottom:3rem; border-bottom:1px solid var(--line)">
   <div class="img-block reveal">
-    <img src="images/thumb_acoustic.png" alt="Harmonic response analysis showing pressure wave propagation through the fluid domain">
-    <div class="img-caption">Fig. 1 — Harmonic response analysis showing pressure wave propagation through the fluid domain</div>
+    <img src="images/thumb_acoustic.png" alt="Acoustic pressure and mesh in the ANSYS coupled field harmonic model">
+    <div class="img-caption">Fig. 1 — Acoustic pressure in the ANSYS coupled field harmonic model, with the mesh shown</div>
   </div>
 </div>
 
@@ -305,8 +305,8 @@
     <div class="section-row">
       <div class="section-label">Objective</div>
       <div class="prose reveal">
-        <p>To develop a <strong>numerical model for detecting micro-bubbles</strong> in a fluid medium using ultrasonic piezoelectric transducers — correlating the scattering cross-section of bubbles with specific observation frequencies.</p>
-        <p>Detecting small bubbles in hydraulic or medical systems is critical but difficult due to noise and signal attenuation. The core challenge was accurately modelling the <strong>fluid-solid interaction</strong> between the piezoelectric sensor and the water domain, to predict how bubbles of varying sizes scatter acoustic waves.</p>
+        <p>The aim was to find out whether a gas bubble in water can be detected from the <strong>voltage at an ultrasonic receiver</strong>, and which frequency shows it best. Gas reflects almost all of the sound that reaches it from water, so even a small bubble changes what the receiver picks up.</p>
+        <p>This was a project by a group of four for ME 432 Acoustics and Noise Control Engineering at METU, with Arshiya Bolhassani, Naz Kal and Oğuz Kaan Kani.</p>
       </div>
     </div>
   </div>
@@ -320,35 +320,35 @@
       <div class="specs-grid reveal">
         <div class="spec-item">
           <span class="spec-key">Simulation Platform</span>
-          <span class="spec-val">ANSYS — Coupled Field Harmonic Response</span>
+          <span class="spec-val">ANSYS (Student), coupled field harmonic response</span>
         </div>
         <div class="spec-item">
-          <span class="spec-key">Signal Processing</span>
-          <span class="spec-val">MATLAB Signal Processing Toolbox</span>
+          <span class="spec-key">Plots</span>
+          <span class="spec-val">MATLAB</span>
         </div>
         <div class="spec-item">
           <span class="spec-key">Physics</span>
-          <span class="spec-val">Fluid-Structure Interaction (FSI)</span>
+          <span class="spec-val">Piezoelectric, structural and acoustic, with fluid-structure interaction</span>
         </div>
         <div class="spec-item">
           <span class="spec-key">Sensor Material</span>
-          <span class="spec-val">PZT 5A— Lead Zirconate Titanate</span>
+          <span class="spec-val">PZT-5A discs (one transmitter, one receiver)</span>
         </div>
         <div class="spec-item">
           <span class="spec-key">Domain Geometry</span>
-          <span class="spec-val">2D axisymmetric</span>
+          <span class="spec-val">3D water domain with radiation boundaries</span>
         </div>
         <div class="spec-item">
-          <span class="spec-key">Bubble Size Range</span>
-          <span class="spec-val">0 µm – 2000 µm radius</span>
+          <span class="spec-key">Bubble Radius</span>
+          <span class="spec-val">0.5, 1.0, 1.5 and 2.0 mm</span>
         </div>
         <div class="spec-item">
-          <span class="spec-key">Key Variable</span>
-          <span class="spec-val">Bubble resonance vs. transducer frequency</span>
+          <span class="spec-key">Bubble Model</span>
+          <span class="spec-val">Empty void with zero pressure at its surface</span>
         </div>
         <div class="spec-item">
           <span class="spec-key">Output Metric</span>
-          <span class="spec-val">Target strength & scattering cross-section</span>
+          <span class="spec-val">Receiver voltage compared with no bubble, in dB</span>
         </div>
       </div>
     </div>
@@ -364,29 +364,29 @@
         <div class="step">
           <span class="step-num">1</span>
           <div>
-            <div class="step-title">Transducer Modelling</div>
-            <div class="step-desc">Modelled the <strong>PZT sensor</strong> in ANSYS, defining piezoelectric material properties to accurately simulate the conversion of electrical voltage into mechanical vibration and radiated acoustic pressure.</div>
+            <div class="step-title">Transducer Model</div>
+            <div class="step-desc">Modelled two identical <strong>PZT-5A discs</strong> facing each other in water. A voltage drives the first disc, and the second turns the sound that reaches it back into a voltage.</div>
           </div>
         </div>
         <div class="step">
           <span class="step-num">2</span>
           <div>
-            <div class="step-title">Harmonic Frequency Sweep</div>
-            <div class="step-desc">Conducted a frequency sweep across the operating range to identify the <strong>resonance frequencies of bubbles</strong> from 0 µm to 2000 µm radius — mapping the Minnaert resonance relationship between bubble size and peak scattering frequency.</div>
+            <div class="step-title">Bubble and Water</div>
+            <div class="step-desc">Placed one spherical bubble midway between the discs. It was modelled as a void instead of meshed air, which saves computing time but leaves out the resonance of the gas inside.</div>
           </div>
         </div>
         <div class="step">
           <span class="step-num">3</span>
           <div>
-            <div class="step-title">Coupled Field Simulation</div>
-            <div class="step-desc">Set up a <strong>2D axisymmetric domain</strong> in ANSYS to simulate ultrasonic wave propagation and reflection off the bubble surface. The coupled field formulation captured piezoelectric, structural, and acoustic physics simultaneously.</div>
+            <div class="step-title">Frequency Sweep</div>
+            <div class="step-desc">Ran a <strong>harmonic frequency sweep</strong> with no bubble and then with each of the four bubble sizes. We looked at the results up to 10 MHz, because there was little further change above that.</div>
           </div>
         </div>
         <div class="step">
           <span class="step-num">4</span>
           <div>
-            <div class="step-title">Signal Processing in MATLAB</div>
-            <div class="step-desc">Exported acoustic pressure data to MATLAB to calculate <strong>target strength</strong> and scattering cross-section across the frequency range — producing characteristic curves for each bubble size.</div>
+            <div class="step-title">Comparing the Voltages</div>
+            <div class="step-desc">Compared the receiver voltage for each bubble with the voltage for clear water, and used the difference in decibels to judge how easy the bubble is to detect.</div>
           </div>
         </div>
       </div>
@@ -397,8 +397,8 @@
 <!-- IMAGES -->
 <div class="w" style="padding-top:3rem; padding-bottom:3rem; border-bottom:1px solid var(--line)">
   <div class="img-block reveal">
-    <img src="images/thumb_acoustic_graph.png" alt="MATLAB plot of scattering cross-section vs frequency for different bubble sizes">
-    <div class="img-caption">Fig. 2 — MATLAB plot of scattering cross-section vs. frequency for bubble radii of 0–2 mm</div>
+    <img src="images/thumb_acoustic_graph.png" alt="Bar chart of relative receiver voltage at 4.66 MHz for bubble radii from 0.5 to 2.0 mm">
+    <div class="img-caption">Fig. 2 — Receiver voltage at 4.66 MHz compared with no bubble, for each bubble radius</div>
   </div>
 </div>
 
@@ -409,16 +409,20 @@
       <div class="section-label">Results</div>
       <div class="results-list">
         <div class="result-item">
-          <span class="result-label">Minnaert validated</span>
-          <div class="result-desc"><strong>Clear correlation established</strong> between bubble radius and peak scattering frequency — confirming the Minnaert resonance model and validating the numerical approach against theoretical predictions.</div>
+          <span class="result-label">Best frequency</span>
+          <div class="result-desc"><strong>About 4.66 MHz for bubbles of 1 mm radius and above.</strong> It stayed the same for all three of those sizes, so it seems to depend on the transducers and the water path more than on the bubble.</div>
         </div>
         <div class="result-item">
-          <span class="result-label">Frequency bands</span>
-          <div class="result-desc"><strong>kHz range effective for larger bubbles; MHz required for micro-bubbles</strong> — providing a practical frequency selection guide for acoustic detection systems in hydraulic and medical applications.</div>
+          <span class="result-label">Bubble size</span>
+          <div class="result-desc"><strong>Larger bubbles gave a larger change.</strong> At 4.66 MHz the receiver voltage was 27.8 dB above the no-bubble case for a 0.5 mm radius and 37.3 dB above it for 2.0 mm. This could help to estimate bubble size, but we did not test that.</div>
         </div>
         <div class="result-item">
-          <span class="result-label">Cavitation detection</span>
-          <div class="result-desc"><strong>Optimised frequency band proposed</strong> for early detection of cavitation bubbles in hydraulic pumps — enabling preventive monitoring before physical damage occurs.</div>
+          <span class="result-label">Limits</span>
+          <div class="result-desc"><strong>The mesh was coarse</strong> because the student licence limits its size, so the overall trends are more reliable than the exact values. There was no experiment to compare with.</div>
+        </div>
+        <div class="result-item">
+          <span class="result-label">Next version</span>
+          <div class="result-desc"><strong>A mesh convergence study</strong> comes first. Meshing the air inside the bubble would then let the model include bubble (Minnaert) resonance, which matters for much smaller bubbles.</div>
         </div>
       </div>
     </div>

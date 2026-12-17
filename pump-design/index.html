@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Centrifugal Pump Design — Huzaifa Ghory</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500&family=Geist+Mono:wght@300;400&display=swap" rel="stylesheet">
+<script>
+  (function () {
+    try {
+      var t = localStorage.getItem('theme');
+      if (!t) t = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      document.documentElement.setAttribute('data-theme', t);
+    } catch (e) {}
+  })();
+</script>
+<style>
+  :root {
+    --bg: #faf9f7;
+    --ink: #1a1a18;
+    --muted: #8a8a85;
+    --faint: #e8e6e1;
+    --warm: #c8622a;
+    --line: rgba(26,26,24,0.1);
+    --text-soft: #3a3a36;
+    --cursor-hover: rgba(26,26,24,0.08);
+  }
+  [data-theme="dark"] {
+    --bg: #0f0f0e;
+    --ink: #ecebe7;
+    --muted: #8f8f89;
+    --faint: #242422;
+    --warm: #e0763a;
+    --line: rgba(236,235,231,0.12);
+    --text-soft: #c9c8c3;
+    --cursor-hover: rgba(236,235,231,0.12);
+  }
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--bg); color: var(--ink);
+    font-family: 'Inter', sans-serif; font-weight: 300;
+    font-size: 15px; line-height: 1.6; overflow-x: hidden; cursor: none;
+  }
+  #cur {
+    position: fixed; z-index: 9999; pointer-events: none;
+    width: 10px; height: 10px; border-radius: 50%; background: var(--ink);
+    transform: translate(-50%,-50%); transition: width 0.25s, height 0.25s;
+    mix-blend-mode: multiply;
+  }
+  [data-theme="dark"] #cur { mix-blend-mode: normal; }
+  body:has(a:hover) #cur { width: 40px; height: 40px; background: var(--cursor-hover); }
+
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    padding: 0 5rem; height: 64px;
+    display: flex; align-items: center; justify-content: space-between;
+    background: var(--bg); border-bottom: 1px solid transparent; transition: border-color 0.4s;
+  }
+  nav.scrolled { border-bottom-color: var(--line); }
+  .nav-back {
+    display: flex; align-items: center; gap: 0.6rem;
+    font-family: 'Geist Mono', monospace; font-size: 0.7rem;
+    letter-spacing: 0.08em; text-transform: uppercase;
+    color: var(--muted); text-decoration: none; transition: color 0.2s;
+  }
+  .nav-back:hover { color: var(--ink); }
+  .nav-back-arrow { transition: transform 0.2s; display: inline-block; }
+  .nav-back:hover .nav-back-arrow { transform: translateX(-3px); }
+  .nav-title { font-family: 'Instrument Serif', serif; font-size: 1rem; color: var(--ink); }
+  .nav-num { font-family: 'Geist Mono', monospace; font-size: 0.65rem; letter-spacing: 0.1em; color: var(--muted); }
+
+  .w { max-width: 1200px; margin: 0 auto; padding: 0 5rem; }
+
+  #hero { padding: 8rem 5rem 5rem; border-bottom: 1px solid var(--line); }
+  .hero-meta {
+    display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; margin-bottom: 1.5rem;
+    opacity: 0; animation: up 0.6s 0.1s forwards;
+  }
+  .hero-num { font-family: 'Geist Mono', monospace; font-size: 0.65rem; letter-spacing: 0.12em; color: var(--muted); margin-right: 0.5rem; }
+  .hero-tag {
+    font-family: 'Geist Mono', monospace; font-size: 0.6rem; letter-spacing: 0.1em;
+    text-transform: uppercase; padding: 0.25rem 0.6rem; border: 1px solid var(--faint); color: var(--muted);
+  }
+  .hero-title {
+    font-family: 'Instrument Serif', serif; font-size: clamp(2.2rem, 5vw, 4.5rem);
+    line-height: 1; letter-spacing: -0.02em; font-weight: 400;
+    max-width: 800px; margin-bottom: 2rem;
+    opacity: 0; animation: up 0.6s 0.25s forwards;
+  }
+  .hero-title em { font-style: italic; color: var(--muted); }
+  .hero-bottom {
+    display: grid; grid-template-columns: 1fr auto; gap: 4rem; align-items: end;
+    opacity: 0; animation: up 0.6s 0.4s forwards;
+  }
+  .hero-summary { font-size: 0.95rem; color: var(--muted); line-height: 1.8; max-width: 520px; }
+  .hero-summary strong { color: var(--ink); font-weight: 500; }
+  .hero-stats { display: flex; flex-direction: column; gap: 1rem; text-align: right; }
+  .stat-item { display: flex; flex-direction: column; gap: 0.2rem; }
+  .stat-val { font-family: 'Instrument Serif', serif; font-size: 1.8rem; line-height: 1; color: var(--warm); }
+  .stat-label { font-family: 'Geist Mono', monospace; font-size: 0.6rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
+
+  section { padding: 5rem 0; border-bottom: 1px solid var(--line); }
+  section:last-of-type { border-bottom: none; }
+  .section-row { display: grid; grid-template-columns: 200px 1fr; gap: 4rem; }
+  .section-label {
+    font-family: 'Geist Mono', monospace; font-size: 0.65rem;
+    letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); padding-top: 0.3rem;
+  }
+  .sub-label {
+    font-family: 'Geist Mono', monospace; font-size: 0.62rem; letter-spacing: 0.1em;
+    text-transform: uppercase; color: var(--muted); margin: 2.5rem 0 1rem;
+  }
+  .sub-label:first-child { margin-top: 0; }
+
+  .prose { font-size: 0.95rem; color: var(--text-soft); line-height: 1.85; }
+  .prose p + p { margin-top: 1.2rem; }
+  .prose strong { color: var(--ink); font-weight: 500; }
+
+  .specs-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0; }
+  .spec-item {
+    padding: 1.2rem 0; border-bottom: 1px solid var(--line);
+    display: flex; flex-direction: column; gap: 0.3rem;
+  }
+  .spec-item:nth-child(odd) { padding-right: 2rem; border-right: 1px solid var(--line); }
+  .spec-item:nth-child(even) { padding-left: 2rem; }
+  .spec-key { font-family: 'Geist Mono', monospace; font-size: 0.6rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
+  .spec-val { font-size: 0.9rem; color: var(--ink); font-weight: 400; }
+
+  .chips { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+  .chip {
+    font-size: 0.78rem; padding: 0.3rem 0.75rem;
+    background: var(--faint); color: var(--muted); border-radius: 2px;
+  }
+
+  .steps { display: flex; flex-direction: column; }
+  .step {
+    display: grid; grid-template-columns: 48px 1fr; gap: 1.5rem;
+    padding: 1.8rem 0; border-bottom: 1px solid var(--line);
+    opacity: 0; transform: translateY(12px); transition: opacity 0.5s, transform 0.5s;
+  }
+  .step:first-child { border-top: 1px solid var(--line); }
+  .step.visible { opacity: 1; transform: translateY(0); }
+  .step-num { font-family: 'Instrument Serif', serif; font-size: 1.8rem; color: var(--faint); line-height: 1; padding-top: 0.1rem; }
+  .step-title { font-size: 0.9rem; font-weight: 500; color: var(--ink); margin-bottom: 0.4rem; }
+  .step-desc { font-size: 0.85rem; color: var(--muted); line-height: 1.7; }
+  .step-desc strong { color: var(--ink); font-weight: 500; }
+
+  .results-list { display: flex; flex-direction: column; }
+  .result-item {
+    display: flex; align-items: baseline; gap: 2rem;
+    padding: 1.5rem 0; border-bottom: 1px solid var(--line);
+    opacity: 0; transform: translateY(12px); transition: opacity 0.5s, transform 0.5s;
+  }
+  .result-item:first-child { border-top: 1px solid var(--line); }
+  .result-item.visible { opacity: 1; transform: translateY(0); }
+  .result-val {
+    font-family: 'Instrument Serif', serif; font-size: 2rem;
+    color: var(--warm); line-height: 1; min-width: 150px;
+  }
+  .result-desc { font-size: 0.85rem; color: var(--muted); line-height: 1.6; }
+  .result-desc strong { color: var(--ink); font-weight: 500; }
+
+  .img-block { opacity: 0; transform: translateY(12px); transition: opacity 0.6s, transform 0.6s; }
+  .img-block.visible { opacity: 1; transform: translateY(0); }
+  .img-block img { width: 70%; display: block; border: 1px solid var(--faint); margin: 0 auto; }
+  .img-caption { margin-top: 0.75rem; font-family: 'Geist Mono', monospace; font-size: 0.62rem; letter-spacing: 0.08em; color: var(--muted); text-align: center; }
+
+  .gallery { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem 1.5rem; }
+  .gallery .img-block img { width: 100%; }
+  .gallery .img-caption { text-align: left; }
+
+  .team-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0; }
+  .team-member { padding: 0.9rem 0; border-bottom: 1px solid var(--line); font-size: 0.9rem; }
+  .team-member.me { font-weight: 500; color: var(--ink); }
+  .team-member span { display: block; font-family: 'Geist Mono', monospace; font-size: 0.58rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--warm); margin-top: 0.15rem; }
+  .team-meta { margin-top: 2rem; font-size: 0.85rem; color: var(--muted); line-height: 1.8; }
+  .team-meta strong { color: var(--ink); font-weight: 500; }
+
+  .doc-links { display: flex; flex-direction: column; gap: 0.75rem; align-items: flex-start; }
+  .download-link {
+    display: inline-flex; align-items: center; gap: 0.75rem;
+    background: var(--ink); color: var(--bg); text-decoration: none;
+    padding: 0.9rem 1.8rem; font-family: 'Geist Mono', monospace; font-size: 0.7rem;
+    letter-spacing: 0.1em; text-transform: uppercase; transition: opacity 0.2s; cursor: none;
+  }
+  .download-link:hover { opacity: 0.75; }
+  .download-link.secondary { background: transparent; color: var(--ink); border: 1px solid var(--line); }
+  .download-link.secondary:hover { border-color: var(--ink); opacity: 1; }
+
+  .project-nav { display: flex; justify-content: space-between; align-items: center; padding: 3rem 0; }
+  .proj-nav-link {
+    display: flex; flex-direction: column; gap: 0.3rem;
+    text-decoration: none; color: var(--ink); transition: opacity 0.2s; cursor: none;
+  }
+  .proj-nav-link:hover { opacity: 0.6; }
+  .proj-nav-label { font-family: 'Geist Mono', monospace; font-size: 0.6rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
+  .proj-nav-title { font-family: 'Instrument Serif', serif; font-size: 1.1rem; }
+  .proj-nav-link.next { text-align: right; }
+
+  footer {
+    padding: 2rem 5rem; display: flex; justify-content: space-between; align-items: center;
+    border-top: 1px solid var(--line);
+  }
+  .footer-name { font-family: 'Instrument Serif', serif; font-size: 0.95rem; color: var(--muted); }
+  .footer-copy { font-family: 'Geist Mono', monospace; font-size: 0.6rem; letter-spacing: 0.08em; color: var(--muted); }
+
+  .reveal { opacity: 0; transform: translateY(16px); transition: opacity 0.6s, transform 0.6s; }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  @keyframes up { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+
+  /* Theme toggle */
+  .nav-right { display: flex; align-items: center; gap: 1.25rem; }
+  .theme-toggle {
+    width: 36px; height: 36px; border-radius: 50%;
+    border: 1px solid var(--line); background: transparent;
+    color: var(--ink); font-size: 0.95rem; cursor: inherit;
+    display: flex; align-items: center; justify-content: center;
+    transition: border-color 0.2s;
+  }
+  .theme-toggle:hover { border-color: var(--ink); }
+  body, nav { transition: background 0.3s, color 0.3s, border-color 0.3s; }
+
+  @media (max-width: 900px) {
+    body { cursor: auto; }
+    #cur { display: none; }
+    nav { padding: 0 1.5rem; }
+    .nav-title { display: none; }
+    #hero { padding: 6rem 1.5rem 3rem; }
+    footer { padding: 1.5rem; flex-direction: column; gap: 0.5rem; text-align: center; }
+    .w { padding: 0 1.5rem; }
+    section { padding: 3.5rem 0; }
+    .section-row { grid-template-columns: 1fr; gap: 1rem; }
+    .hero-bottom { grid-template-columns: 1fr; gap: 2rem; }
+    .hero-stats { text-align: left; flex-direction: row; flex-wrap: wrap; gap: 1.5rem 2rem; }
+    .specs-grid, .gallery, .team-grid { grid-template-columns: 1fr; }
+    .spec-item:nth-child(odd) { border-right: none; padding-right: 0; }
+    .spec-item:nth-child(even) { padding-left: 0; }
+    .img-block img { width: 100%; }
+    .result-item { flex-direction: column; gap: 0.5rem; }
+    .result-val { min-width: 0; }
+    .step { grid-template-columns: 36px 1fr; gap: 1rem; }
+  }
+</style>
+</head>
+<body>
+
+<div id="cur"></div>
+
+<nav id="nav">
+  <a href="../" class="nav-back"><span class="nav-back-arrow">←</span> Portfolio</a>
+  <span class="nav-title">Centrifugal Pump Design</span>
+  <div class="nav-right">
+    <button id="theme-toggle" class="theme-toggle" aria-label="Toggle dark mode"><span id="theme-icon">☾</span></button>
+    <span class="nav-num">07 / 07</span>
+  </div>
+</nav>
+
+<!-- HERO -->
+<div id="hero">
+  <div class="hero-meta">
+    <span class="hero-num">Project 07</span>
+    <span class="hero-tag">CFD</span>
+    <span class="hero-tag">CFturbo</span>
+    <span class="hero-tag">ANSYS CFX</span>
+  </div>
+  <h1 class="hero-title">Design of a<br><em>Centrifugal Pump</em></h1>
+  <div class="hero-bottom">
+    <p class="hero-summary">
+      A water pump designed in CFturbo and simulated at eight flow rates in <strong>ANSYS CFX</strong>. At the design flow it reached 32.7 m of the required 40 m head, with a calculated efficiency of 87.6%.
+    </p>
+    <div class="hero-stats">
+      <div class="stat-item">
+        <span class="stat-val">350 L/s</span>
+        <span class="stat-label">Design flow at 1000 rpm</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-val">32.7 m</span>
+        <span class="stat-label">Head reached (target 40 m)</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-val">87.6%</span>
+        <span class="stat-label">Calculated efficiency</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="w" style="padding-top:3rem; padding-bottom:3rem; border-bottom:1px solid var(--line)">
+  <div class="img-block reveal">
+    <img src="images/pump_assembly.png" alt="3D model of the pump showing the impeller inside the volute, with the inlet section on top">
+    <div class="img-caption">Fig. 1 — The pump in CFturbo, with the impeller inside the volute and the inlet section on top</div>
+  </div>
+</div>
+
+<!-- OBJECTIVE -->
+<section>
+  <div class="w">
+    <div class="section-row">
+      <div class="section-label">Objective</div>
+      <div class="prose reveal">
+        <p>The task was to design a pump that delivers <strong>350 L/s of water at a head of 40 m</strong>, running at 1000 rpm, and then to find its head and efficiency curves with CFD.</p>
+        <p>This was an individual project for ME 402 Fluid Machinery at METU. I had first practised the CFX part on a smaller pump from an ANSYS tutorial (280 m³/h and 20 m head).</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TECHNICAL DETAILS -->
+<section>
+  <div class="w">
+    <div class="section-row">
+      <div class="section-label">Technical Details</div>
+      <div class="specs-grid reveal">
+        <div class="spec-item"><span class="spec-key">Design Point</span><span class="spec-val">350 L/s and 40 m head at 1000 rpm</span></div>
+        <div class="spec-item"><span class="spec-key">Geometry</span><span class="spec-val">CFturbo (impeller, volute and inlet)</span></div>
+        <div class="spec-item"><span class="spec-key">Impeller</span><span class="spec-val">Six blades, 561 mm outer diameter</span></div>
+        <div class="spec-item"><span class="spec-key">Blade Angles</span><span class="spec-val">About 18–21° at the inlet, 21° at the outlet</span></div>
+        <div class="spec-item"><span class="spec-key">Volute</span><span class="spec-val">Round cross-section with a radial diffuser</span></div>
+        <div class="spec-item"><span class="spec-key">Mesh</span><span class="spec-val">ANSYS Workbench, inflation layers on impeller and volute</span></div>
+        <div class="spec-item"><span class="spec-key">Solver</span><span class="spec-val">ANSYS CFX, k-epsilon, residual target 1e-5</span></div>
+        <div class="spec-item"><span class="spec-key">Boundary Conditions</span><span class="spec-val">Zero pressure at the inlet, mass flow at the outlet</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- METHODOLOGY -->
+<section>
+  <div class="w">
+    <div class="section-row">
+      <div class="section-label">Methodology</div>
+      <div class="steps">
+        <div class="step">
+          <span class="step-num">1</span>
+          <div>
+            <div class="step-title">Pump Geometry</div>
+            <div class="step-desc">Entered the required flow, head and speed in <strong>CFturbo</strong> and used it to size the impeller and find the blade angles. I then added the volute, with a rounded cutwater instead of a sharp one, and the inlet section.</div>
+          </div>
+        </div>
+        <div class="step">
+          <span class="step-num">2</span>
+          <div>
+            <div class="step-title">Mesh</div>
+            <div class="step-desc">Exported the water volume to ANSYS Workbench and meshed it there. The mesh has <strong>inflation layers</strong> on the impeller and volute, where the flow near the walls matters most.</div>
+          </div>
+        </div>
+        <div class="step">
+          <span class="step-num">3</span>
+          <div>
+            <div class="step-title">CFX Setup</div>
+            <div class="step-desc">Set the impeller as a rotating domain in <strong>ANSYS CFX</strong> and wrote expressions for the head and the efficiency, so that both could be read for every run.</div>
+          </div>
+        </div>
+        <div class="step">
+          <span class="step-num">4</span>
+          <div>
+            <div class="step-title">Flow Rate Sweep</div>
+            <div class="step-desc">Made the mass flow a Workbench parameter and ran <strong>eight flow rates from 200 to 550 kg/s</strong>, which gave the head and efficiency curves.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<div class="w" style="padding-top:3rem; padding-bottom:3rem; border-bottom:1px solid var(--line)">
+  <div class="gallery">
+    <div class="img-block reveal">
+      <img src="images/impeller.png" alt="3D model of the six-blade impeller">
+      <div class="img-caption">Fig. 2 — The impeller</div>
+    </div>
+    <div class="img-block reveal">
+      <img src="images/mesh.png" alt="Mesh of the impeller, volute and inlet section">
+      <div class="img-caption">Fig. 3 — Mesh of the impeller, volute and inlet</div>
+    </div>
+  </div>
+</div>
+
+<div class="w" style="padding-top:3rem; padding-bottom:3rem; border-bottom:1px solid var(--line)">
+  <div class="gallery">
+    <div class="img-block reveal">
+      <img src="images/streamlines.png" style="background:#fff" alt="Velocity streamlines through the pump seen from above">
+      <div class="img-caption">Fig. 4 — Velocity streamlines from above. The water is fastest around the blades</div>
+    </div>
+    <div class="img-block reveal">
+      <img src="images/blade_pressure.png" style="background:#fff" alt="Pressure contours on the impeller blades">
+      <div class="img-caption">Fig. 5 — Pressure on the blades, rising towards the outer edge</div>
+    </div>
+  </div>
+</div>
+
+<!-- CURVES -->
+<div class="w" style="padding-top:3rem; padding-bottom:3rem; border-bottom:1px solid var(--line)">
+  <div class="gallery">
+    <div class="img-block reveal">
+      <img src="images/head_curve.png" alt="Head against mass flow rate for eight flow rates">
+      <div class="img-caption">Fig. 6 — Head against mass flow rate</div>
+    </div>
+    <div class="img-block reveal">
+      <img src="images/efficiency_curve.png" alt="Total efficiency against mass flow rate for eight flow rates">
+      <div class="img-caption">Fig. 7 — Efficiency against mass flow rate</div>
+    </div>
+  </div>
+</div>
+
+<!-- RESULTS -->
+<section>
+  <div class="w">
+    <div class="section-row">
+      <div class="section-label">Results</div>
+      <div class="results-list">
+        <div class="result-item">
+          <span class="result-val">32.7 m</span>
+          <div class="result-desc"><strong>Head at the design flow, about 18% short of the 40 m target.</strong> Likely reasons are losses in the volute and outlet section, and a lower hydraulic efficiency than the sizing assumed.</div>
+        </div>
+        <div class="result-item">
+          <span class="result-val">87.6%</span>
+          <div class="result-desc"><strong>Calculated efficiency at the design flow.</strong> The best value was 89.7% at 300 kg/s, so the pump runs best at a slightly lower flow than it was designed for.</div>
+        </div>
+        <div class="result-item">
+          <span class="result-val">High flow</span>
+          <div class="result-desc"><strong>The head falls quickly above the design point</strong>, from 32.7 m at 350 kg/s to 11.2 m at 500 kg/s and almost nothing at 550 kg/s.</div>
+        </div>
+        <div class="result-item">
+          <span class="result-val">Limits</span>
+          <div class="result-desc"><strong>These are simulation results only.</strong> I did not run a mesh independence study, and there was no test pump to compare with.</div>
+        </div>
+        <div class="result-item">
+          <span class="result-val">Next version</span>
+          <div class="result-desc"><strong>The blade outlet angle and the number of blades</strong> are the first things to change to raise the head. A tangential diffuser instead of the radial one could also be tried.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DOWNLOADS -->
+<section>
+  <div class="w">
+    <div class="section-row">
+      <div class="section-label">Downloads</div>
+      <div class="doc-links reveal">
+        <a href="project_pdfs/Centrifugal_Pump_Design_CFturbo_CFX.pdf" class="download-link" target="_blank">↓ &nbsp; Full Project Report (PDF)</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECT NAV -->
+<div class="w">
+  <div class="project-nav">
+    <a href="../Automatic-spice-dispenser/" class="proj-nav-link">
+      <span class="proj-nav-label">← Previous</span>
+      <span class="proj-nav-title">Automated Spice Dispenser</span>
+    </a>
+    <a href="../" class="proj-nav-link next">
+      <span class="proj-nav-label">All projects</span>
+      <span class="proj-nav-title">Back to Portfolio</span>
+    </a>
+  </div>
+</div>
+
+<footer>
+  <span class="footer-name">Muhammad Huzaifa Khan Ghory</span>
+  <span class="footer-copy">© 2026 · Ankara, Türkiye</span>
+</footer>
+
+<script>
+  const cur = document.getElementById('cur');
+  document.addEventListener('mousemove', e => {
+    cur.style.left = e.clientX + 'px';
+    cur.style.top = e.clientY + 'px';
+  });
+  window.addEventListener('scroll', () => {
+    document.getElementById('nav').classList.toggle('scrolled', scrollY > 40);
+  });
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.reveal, .step, .result-item, .img-block').forEach(el => observer.observe(el));
+
+  // Theme toggle
+  const toggle = document.getElementById('theme-toggle');
+  const icon = document.getElementById('theme-icon');
+  function syncIcon() {
+    icon.textContent = document.documentElement.getAttribute('data-theme') === 'dark' ? '☀' : '☾';
+  }
+  syncIcon();
+  toggle.addEventListener('click', () => {
+    const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-theme', next);
+    try { localStorage.setItem('theme', next); } catch (e) {}
+    syncIcon();
+  });
+</script>
+</body>
+</html>

@@ -309,7 +309,7 @@
   <span class="nav-title">Heat Exchanger CFD</span>
   <div class="nav-right">
     <button id="theme-toggle" class="theme-toggle" aria-label="Toggle dark mode"><span id="theme-icon">☾</span></button>
-    <span class="nav-num">01 / 06</span>
+    <span class="nav-num">01 / 07</span>
   </div>
 </nav>
 
@@ -324,19 +324,19 @@
   <h1 class="hero-title">Conjugate Heat Transfer<br>Analysis of a <em>Heat Exchanger</em></h1>
   <div class="hero-bottom">
     <p class="hero-summary">
-      Optimisation of a shell-and-tube heat exchanger fluid domain to <strong>maximise heat transfer efficiency</strong> while minimising pressure drop — achieved through modified baffle geometry and parametric CFD simulation.
+      CFD study of a <strong>U-tube heat exchanger</strong> that cools hot air with water. Changing from five tubes to seven narrower ones cooled the air by a further 8.7 °C, while going from two baffles to four made almost no difference.
     </p>
     <div class="hero-stats">
       <div class="stat-item">
-        <span class="stat-val">+15%</span>
-        <span class="stat-label">Heat transfer coefficient</span>
+        <span class="stat-val">−8.7 °C</span>
+        <span class="stat-label">Air outlet, 5 to 7 tubes</span>
       </div>
       <div class="stat-item">
-        <span class="stat-val">&lt;5%</span>
-        <span class="stat-label">Validation deviation</span>
+        <span class="stat-val">2</span>
+        <span class="stat-label">Baffles chosen</span>
       </div>
       <div class="stat-item">
-        <span class="stat-val">1.9M</span>
+        <span class="stat-val">1.6M</span>
         <span class="stat-label">Mesh cells</span>
       </div>
     </div>
@@ -346,8 +346,8 @@
 <!-- HERO IMAGE -->
 <div class="w" style="padding-top:3rem; padding-bottom:3rem; border-bottom:1px solid var(--line)">
   <div class="img-block reveal">
-    <img src="images/thumb_heat.png" alt="Velocity streamlines showing fluid flow through the heat exchanger">
-    <div class="img-caption">Fig. 1 — Velocity streamlines showing fluid flow through the exchanger</div>
+    <img src="images/thumb_heat.png" alt="Streamlines of air and water through the U-tube heat exchanger, coloured by temperature">
+    <div class="img-caption">Fig. 1 — Streamlines of the air and water, coloured by temperature</div>
   </div>
 </div>
 
@@ -357,8 +357,8 @@
     <div class="section-row">
       <div class="section-label">Objective</div>
       <div class="prose reveal">
-        <p>To analyse the fluid domain of a heat exchanger and <strong>optimise design parameters</strong> to maximise heat transfer efficiency while minimising pressure drop.</p>
-        <p>The initial design suffered from uneven flow distribution, creating dead zones where heat transfer was negligible. The core challenge was to modify the baffle geometry to induce better mixing <strong>without significantly increasing pumping power</strong>.</p>
+        <p>Hot air at 100 °C flows through a steel casing and is cooled by water at 10 °C inside U-shaped tubes. We started from a SimScale tutorial model and wanted to know two things: whether its <strong>default settings could be trusted</strong>, and which changes to the geometry would cool the air most.</p>
+        <p>This was a two-person project with Daniyaal Rashid Ali Hakeem for ME 485 Computational Fluid Dynamics at METU.</p>
       </div>
     </div>
   </div>
@@ -376,31 +376,31 @@
         </div>
         <div class="spec-item">
           <span class="spec-key">Post-Processing</span>
-          <span class="spec-val">MATLAB</span>
+          <span class="spec-val">MATLAB (plots of the monitored values)</span>
         </div>
         <div class="spec-item">
           <span class="spec-key">Fluid Model</span>
-          <span class="spec-val">Turbulent Flow — k-epsilon</span>
+          <span class="spec-val">Turbulent flow, k-ω</span>
         </div>
         <div class="spec-item">
           <span class="spec-key">Simulation Type</span>
-          <span class="spec-val">Steady-state conjugate heat transfer</span>
+          <span class="spec-val">Conjugate heat transfer, 1000 iterations</span>
         </div>
         <div class="spec-item">
           <span class="spec-key">Mesh Type</span>
-          <span class="spec-val">Tetrahedral Elements, 1.9M cells</span>
+          <span class="spec-val">SimScale fineness level 5, 1.6M cells</span>
         </div>
         <div class="spec-item">
-          <span class="spec-key">Boundary Layer</span>
-          <span class="spec-val">y⁺ &lt; 1 (near-wall refinement)</span>
+          <span class="spec-key">Inlet Conditions</span>
+          <span class="spec-val">Air 10 m/s at 100 °C; water 0.05 m/s at 10 °C</span>
         </div>
         <div class="spec-item">
           <span class="spec-key">CAD Tool</span>
-          <span class="spec-val">Fusion 360</span>
+          <span class="spec-val">Fusion 360 (tube changes)</span>
         </div>
         <div class="spec-item">
           <span class="spec-key">Mesh Verification</span>
-          <span class="spec-val">Grid independence study conducted</span>
+          <span class="spec-val">Five meshes, 1.0M to 19.2M cells</span>
         </div>
       </div>
     </div>
@@ -416,29 +416,29 @@
         <div class="step">
           <span class="step-num">1</span>
           <div>
-            <div class="step-title">Geometry Preparation</div>
-            <div class="step-desc">Cleaned CAD model in Fusion 360 to ensure watertight geometry suitable for CFD meshing. Removed small features that would cause mesh quality issues.</div>
+            <div class="step-title">Mesh Study</div>
+            <div class="step-desc">Ran the same case on five meshes. The air outlet temperature stayed between 317 and 321 K, and we chose the 1.6 million cell mesh because the finer ones needed far more computing power for a small change in the result.</div>
           </div>
         </div>
         <div class="step">
           <span class="step-num">2</span>
           <div>
-            <div class="step-title">Meshing & Grid Independence</div>
-            <div class="step-desc">Conducted a mesh independence study across three refinement levels. Refined the mesh near boundary layers with y⁺ &lt; 1 to accurately capture near-wall turbulence. Final mesh: 1.9 million tetrahedral elements.</div>
+            <div class="step-title">Checking the Solver Settings</div>
+            <div class="step-desc">Repeated the run with 2000 iterations instead of the default 1000, and the extra iterations did not improve the residuals much. A half model with a <strong>symmetry plane</strong> gave almost the same air outlet temperature as the full model (319.71 K and 319.81 K), so it can save computing time.</div>
           </div>
         </div>
         <div class="step">
           <span class="step-num">3</span>
           <div>
-            <div class="step-title">CFD Simulation</div>
-            <div class="step-desc">Ran steady-state simulations in SimScale using the k-epsilon turbulence model. Parametric study varied baffle spacing and inlet velocity to map efficiency against pressure drop.</div>
+            <div class="step-title">Baffle Study</div>
+            <div class="step-desc">Compared the exchanger with no baffles, two baffles and four baffles, with the same inlet conditions each time.</div>
           </div>
         </div>
         <div class="step">
           <span class="step-num">4</span>
           <div>
-            <div class="step-title">Validation</div>
-            <div class="step-desc">Compared pressure drop results against theoretical calculations based on Bernoulli's principle. Deviation of less than 5% confirmed simulation accuracy.</div>
+            <div class="step-title">Tube Study</div>
+            <div class="step-desc">The streamlines showed water recirculating near the tube entrances. We added two tubes in those areas and reduced the diameter from 34 mm to 25.5 mm, because seven tubes of the original size would not fit.</div>
           </div>
         </div>
       </div>
@@ -449,8 +449,8 @@
 <!-- MESH IMAGE -->
 <div class="w" style="padding-top:3rem; padding-bottom:3rem; border-bottom:1px solid var(--line)">
   <div class="img-block reveal">
-    <img src="images/FineMesh.png" alt="Temperature distribution contour with fine mesh">
-    <div class="img-caption">Fig. 2 — Temperature distribution contour with fine mesh (1.9M cells) used to conduct mesh independence study</div>
+    <img src="images/FineMesh.png" alt="Surface mesh of the heat exchanger, coloured by temperature">
+    <div class="img-caption">Fig. 2 — Surface mesh of the heat exchanger, coloured by temperature</div>
   </div>
 </div>
 
@@ -461,16 +461,16 @@
       <div class="section-label">Results</div>
       <div class="results-list">
         <div class="result-item">
-          <span class="result-val">+15%</span>
-          <div class="result-desc"><strong>Increase in heat transfer coefficient</strong> achieved through modified baffle geometry that induced better flow mixing across the core elements.</div>
+          <span class="result-val">7 tubes</span>
+          <div class="result-desc"><strong>The air left 8.7 °C cooler</strong> than with five tubes, at about 38 °C instead of 47 °C. There was also less recirculation at the tube entrances.</div>
         </div>
         <div class="result-item">
-          <span class="result-val">Uniform</span>
-          <div class="result-desc"><strong>Flow distribution across all core elements</strong> — dead zones eliminated. Velocity streamlines confirmed even coverage throughout the fluid domain.</div>
+          <span class="result-val">2 baffles</span>
+          <div class="result-desc"><strong>Two baffles were enough.</strong> They cooled the air by about 13 °C more than no baffles, but going from two to four gained only another 0.4 °C.</div>
         </div>
         <div class="result-item">
-          <span class="result-val">&lt;5%</span>
-          <div class="result-desc"><strong>Deviation from theoretical pressure drop</strong> — validating the simulation setup against Bernoulli's principle calculations.</div>
+          <span class="result-val">Limits</span>
+          <div class="result-desc"><strong>These are simulation results only.</strong> We did not compare them with measurements, and the air outlet temperature still varied between iterations when there were no baffles.</div>
         </div>
       </div>
     </div>

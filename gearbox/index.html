@@ -208,7 +208,7 @@
   <span class="nav-title">Gearbox Design</span>
   <div class="nav-right">
     <button id="theme-toggle" class="theme-toggle" aria-label="Toggle dark mode"><span id="theme-icon">☾</span></button>
-    <span class="nav-num">05 / 06</span>
+    <span class="nav-num">05 / 07</span>
   </div>
 </nav>
 
@@ -216,27 +216,27 @@
 <div id="hero">
   <div class="hero-meta">
     <span class="hero-num">Project 05</span>
-    <span class="hero-tag">ISO 6336</span>
+    <span class="hero-tag">Gear Design</span>
     <span class="hero-tag">MATLAB</span>
-    <span class="hero-tag">SolidWorks</span>
+    <span class="hero-tag">Siemens NX</span>
   </div>
-  <h1 class="hero-title">Design of a<br><em>Two-Stage Reduction Gearbox</em></h1>
+  <h1 class="hero-title">Design of a<br><em>Helical-Bevel Gearbox</em></h1>
   <div class="hero-bottom">
     <p class="hero-summary">
-      A fully ISO 6336-compliant two-stage spur gear reduction unit designed to specific power and speed requirements — using <strong>MATLAB-automated iteration</strong> to optimise gear geometry against both pitting and bending failure modes.
+      Design calculations for a <strong>helical-bevel gearbox</strong> that drives a screw conveyor, taking 7 kW from 1477 rpm down to 100 rpm. It covers gear sizing, bearing selection and the assembly of the input shaft.
     </p>
     <div class="hero-stats">
       <div class="stat-item">
-        <span class="stat-val">1.2 / 1.5</span>
-        <span class="stat-label">Contact / bending safety factors</span>
+        <span class="stat-val">1477 → 100</span>
+        <span class="stat-label">rpm, input to output</span>
       </div>
       <div class="stat-item">
-        <span class="stat-val">−12%</span>
-        <span class="stat-label">Housing volume vs. baseline</span>
+        <span class="stat-val">7 kW</span>
+        <span class="stat-label">Transmitted power</span>
       </div>
       <div class="stat-item">
-        <span class="stat-val">10,000 h</span>
-        <span class="stat-label">Bearing service life target</span>
+        <span class="stat-val">3500 h</span>
+        <span class="stat-label">Bearing life target</span>
       </div>
     </div>
   </div>
@@ -245,8 +245,8 @@
 <!-- HERO IMAGE -->
 <div class="w" style="padding-top:3rem; padding-bottom:3rem; border-bottom:1px solid var(--line)">
   <div class="img-block reveal">
-    <img src="images/thumb_gear.png" alt="3D assembly of the gearbox showing input, intermediate, and output shafts">
-    <div class="img-caption">Fig. 1 — 3D assembly of the gearbox showing input, intermediate, and output shafts</div>
+    <img src="images/thumb_gear.png" alt="Exploded view of the input shaft with helical pinion, bearings, key and retaining rings">
+    <div class="img-caption">Fig. 1 — Exploded view of the input shaft, with the helical pinion, bearings, key and retaining rings</div>
   </div>
 </div>
 
@@ -256,8 +256,8 @@
     <div class="section-row">
       <div class="section-label">Objective</div>
       <div class="prose reveal">
-        <p>To design a <strong>two-stage spur gear reduction unit</strong> to specific input power and speed requirements, strictly adhering to ISO 6336 standards for gear capacity and DIN 743 for shaft fatigue design.</p>
-        <p>The core challenge was balancing <strong>compactness against safety margin</strong>. A smaller gearbox runs hotter and risks tooth failure — requiring iterative calculation of gear module and face width to withstand both pitting (surface fatigue) and bending stress simultaneously, without over-engineering the housing.</p>
+        <p>Horizontal screw conveyors move granular material and are often driven through a helical-bevel gearbox. The task was to size the gears and bearings for one, with the <strong>smallest dimensions that still met the required safety factors</strong>.</p>
+        <p>This was a three-person project with Abdul Haseeb and Daniyaal Rashid Ali Hakeem for ME 308 Machine Elements II at METU.</p>
       </div>
     </div>
   </div>
@@ -270,36 +270,36 @@
       <div class="section-label">Technical Details</div>
       <div class="specs-grid reveal">
         <div class="spec-item">
-          <span class="spec-key">Gear Standard</span>
-          <span class="spec-val">ISO 6336 — spur gear capacity</span>
+          <span class="spec-key">Helical Stage</span>
+          <span class="spec-val">12 and 54 teeth, normal module 4 mm, 30° helix</span>
         </div>
         <div class="spec-item">
-          <span class="spec-key">Shaft Standard</span>
-          <span class="spec-val">DIN 743 — shaft fatigue analysis</span>
+          <span class="spec-key">Bevel Stage</span>
+          <span class="spec-val">Straight bevel, 13 and 43 teeth, module 9 mm</span>
         </div>
         <div class="spec-item">
-          <span class="spec-key">Calculation Tool</span>
-          <span class="spec-val">MATLAB — iterative optimisation scripts</span>
+          <span class="spec-key">Design Method</span>
+          <span class="spec-val">Shigley's Mechanical Engineering Design and METU course notes</span>
         </div>
         <div class="spec-item">
           <span class="spec-key">CAD & Assembly</span>
-          <span class="spec-val">SolidWorks</span>
+          <span class="spec-val">Siemens NX (input shaft)</span>
         </div>
         <div class="spec-item">
           <span class="spec-key">Gear Material</span>
-          <span class="spec-val">Case-hardened steel 18CrNiMo7-6</span>
+          <span class="spec-val">Grade 1 through-hardened steel, 360 and 380 HB</span>
         </div>
         <div class="spec-item">
           <span class="spec-key">Bearings</span>
-          <span class="spec-val">SKF deep groove ball bearings</span>
+          <span class="spec-val">Steyr catalogue: ball bearings on the input shaft, tapered roller bearings on the output shaft</span>
         </div>
         <div class="spec-item">
           <span class="spec-key">Bearing Life Target</span>
-          <span class="spec-val">10,000 hours</span>
+          <span class="spec-val">3500 hours at 90% reliability</span>
         </div>
         <div class="spec-item">
-          <span class="spec-key">Components</span>
-          <span class="spec-val">Spur gears, shafts, keyways, housing</span>
+          <span class="spec-key">Calculation Tool</span>
+          <span class="spec-val">MATLAB for the shaft reaction forces</span>
         </div>
       </div>
     </div>
@@ -315,29 +315,29 @@
         <div class="step">
           <span class="step-num">1</span>
           <div>
-            <div class="step-title">Material Selection</div>
-            <div class="step-desc">Selected <strong>case-hardened steel 18CrNiMo7-6</strong> for its high surface hardness and fatigue resistance — essential for achieving the required safety factors within a compact envelope at the target operating loads.</div>
+            <div class="step-title">Gear Teeth</div>
+            <div class="step-desc">Split the reduction into a helical stage of 4.5 and a bevel stage of about 3.3. We used small numbers of teeth to keep the gears compact, and checked that they would not interfere.</div>
           </div>
         </div>
         <div class="step">
           <span class="step-num">2</span>
           <div>
-            <div class="step-title">MATLAB Gear Optimisation</div>
-            <div class="step-desc">Wrote a <strong>MATLAB script</strong> automating iterative application of the Lewis Bending Equation and Hertzian Contact Stress formulas — enabling rapid optimisation of gear module (m) and face width across a full parameter sweep without manual recalculation.</div>
+            <div class="step-title">Gear Strength</div>
+            <div class="step-desc">Tried standard modules and checked each stage for <strong>tooth bending and surface pitting</strong>. The final design uses 4 mm for the helical gears and 9 mm for the bevel gears.</div>
           </div>
         </div>
         <div class="step">
           <span class="step-num">3</span>
           <div>
-            <div class="step-title">Shaft Design</div>
-            <div class="step-desc">Computed shear, bending, and torsion diagrams for each shaft to determine <strong>minimum diameters at critical cross-sections</strong> — bearing seats, gear seats, and keyway steps — using DIN 743 fatigue strength methodology.</div>
+            <div class="step-title">Shaft Forces</div>
+            <div class="step-desc">Found the gear forces on the input and output shafts, and solved the bearing reactions with short <strong>MATLAB</strong> scripts.</div>
           </div>
         </div>
         <div class="step">
           <span class="step-num">4</span>
           <div>
-            <div class="step-title">Bearing Selection & Full Documentation</div>
-            <div class="step-desc">Selected <strong>SKF deep groove ball bearings</strong> based on calculated radial and axial loads for 10,000-hour service life. Produced a complete drawing set: Bill of Materials, section views, and GD&T tolerancing for all mating fits.</div>
+            <div class="step-title">Bearings & Assembly</div>
+            <div class="step-desc">Selected bearings from the <strong>Steyr catalogue</strong> for the calculated loads. The input shaft was then modelled in Siemens NX with its pinion, key, bearings and retaining rings.</div>
           </div>
         </div>
       </div>
@@ -352,12 +352,16 @@
       <div class="section-label">Results</div>
       <div class="results-list">
         <div class="result-item">
-          <span class="result-val">SF 1.2 / 1.5</span>
-          <div class="result-desc"><strong>Contact and bending safety factors both achieved</strong> — 1.2× for pitting resistance and 1.5× for tooth bending, meeting ISO 6336 minimums with margin across both gear stages.</div>
+          <span class="result-val">Gears</span>
+          <div class="result-desc"><strong>All calculated stresses were below the allowable values</strong>, which already include the required safety factor. In the helical stage, for example, the contact stress was 416 MPa against 699 MPa allowed.</div>
         </div>
         <div class="result-item">
-          <span class="result-val">−12%</span>
-          <div class="result-desc"><strong>Housing volume reduced vs. initial baseline</strong> — achieved through MATLAB-driven module optimisation finding a more compact gear geometry without sacrificing the required safety margin.</div>
+          <span class="result-val">Bearings</span>
+          <div class="result-desc"><strong>6006 and 6406 on the input shaft, and two 32008 on the output shaft.</strong> The lighter 16006 was too weak at one end of the input shaft and only just enough at the other.</div>
+        </div>
+        <div class="result-item">
+          <span class="result-val">Scope</span>
+          <div class="result-desc"><strong>This is a design on paper.</strong> Nothing was built or tested, and the middle shaft, the housing and shaft fatigue are not covered in the report.</div>
         </div>
       </div>
     </div>

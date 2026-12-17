@@ -253,7 +253,7 @@
   <span class="nav-title">ECT Probe Design</span>
   <div class="nav-right">
     <button id="theme-toggle" class="theme-toggle" aria-label="Toggle dark mode"><span id="theme-icon">☾</span></button>
-    <span class="nav-num">02 / 06</span>
+    <span class="nav-num">02 / 07</span>
   </div>
 </nav>
 
@@ -268,20 +268,20 @@
   <h1 class="hero-title">Eddy Current Testing<br><em>Probe Design</em></h1>
   <div class="hero-bottom">
     <p class="hero-summary">
-      Design, fabrication, and testing of a <strong>custom ECT probe</strong> built from scratch — capable of detecting surface flaws in conductive materials and distinguishing defect signals from liftoff noise.
+      Design, fabrication, and testing of a <strong>custom ECT probe</strong> for inspecting WAAM (wire arc additive manufacturing) parts. The probe gave clear lift-off and edge signals, but it did not detect the slots in our aluminium test blocks, because the sensing coils were too large.
     </p>
     <div class="hero-stats">
       <div class="stat-item">
-        <span class="stat-val">2-3</span>
-        <span class="stat-label">kHz operating range</span>
+        <span class="stat-val">2 kHz</span>
+        <span class="stat-label">Operating frequency</span>
       </div>
       <div class="stat-item">
-        <span class="stat-val">AWG 32</span>
-        <span class="stat-label">Copper coil wire</span>
+        <span class="stat-val">100 / 20</span>
+        <span class="stat-label">Excitation / sensing turns</span>
       </div>
       <div class="stat-item">
-        <span class="stat-val">Low-cost</span>
-        <span class="stat-label">vs. commercial probe</span>
+        <span class="stat-val">2.19 mm</span>
+        <span class="stat-label">Skin depth in aluminium</span>
       </div>
     </div>
   </div>
@@ -290,8 +290,8 @@
 <!-- HERO IMAGE -->
 <div class="w" style="padding-top:3rem; padding-bottom:3rem; border-bottom:1px solid var(--line)">
   <div class="img-block reveal">
-    <img src="images/thumb_probe.png" alt="3D render of the custom ECT coil probe assembly">
-    <div class="img-caption">Fig. 1 — 3D render of the custom coil probe assembly designed in Fusion 360</div>
+    <img src="images/thumb_probe.png" alt="3D model of the custom ECT probe holder">
+    <div class="img-caption">Fig. 1 — 3D model of the probe holder</div>
   </div>
 </div>
 
@@ -301,8 +301,8 @@
     <div class="section-row">
       <div class="section-label">Objective</div>
       <div class="prose reveal">
-        <p>To design, fabricate, and test a custom Eddy Current Testing probe capable of <strong>detecting surface flaws in conductive materials</strong> — demonstrating the principles of electromagnetic induction and signal impedance analysis.</p>
-        <p>Commercial ECT probes are expensive, closed systems. The challenge was to build a <strong>low-cost, functional probe from scratch</strong> that could distinguish between a crack (a real defect) and liftoff (distance variation from the surface) — a common and difficult source of noise in NDT.</p>
+        <p>WAAM builds large metal parts from weld beads, but it has no specific quality assurance standards. Commercial eddy current probes do not suit it well, because the bead surface is curved and often very hot.</p>
+        <p>Our aim was to design, build and test a <strong>probe shaped around the weld bead</strong> that could find defects up to 2 mm deep without touching the surface. This was a two-person project with Rameen Khan for ME 450 Nondestructive Testing Methods at METU.</p>
       </div>
     </div>
   </div>
@@ -320,31 +320,31 @@
         </div>
         <div class="spec-item">
           <span class="spec-key">CAD Design</span>
-          <span class="spec-val">Autodesk Fusion 360 (probe casing)</span>
+          <span class="spec-val">Siemens NX 11 (probe holder)</span>
         </div>
         <div class="spec-item">
           <span class="spec-key">Signal Analysis</span>
-          <span class="spec-val">MATLAB — impedance plotting & processing</span>
+          <span class="spec-val">MATLAB (post-processing of the simulation)</span>
         </div>
         <div class="spec-item">
-          <span class="spec-key">Circuit Design</span>
-          <span class="spec-val">Wheatstone Bridge configuration</span>
+          <span class="spec-key">Coil Layout</span>
+          <span class="spec-val">100-turn excitation coil, 20-turn differential sensing coils</span>
         </div>
         <div class="spec-item">
-          <span class="spec-key">Coil Hardware</span>
-          <span class="spec-val">Copper coil AWG 32, ferrite core</span>
+          <span class="spec-key">Probe Build</span>
+          <span class="spec-val">0.2 mm enamelled copper wire on a 3D-printed PLA core</span>
         </div>
         <div class="spec-item">
           <span class="spec-key">Test Equipment</span>
-          <span class="spec-val">Oscilloscope, function generator</span>
+          <span class="spec-val">Förster Defectomat F</span>
         </div>
         <div class="spec-item">
           <span class="spec-key">Operating Frequency</span>
-          <span class="spec-val">2 kHz – 3 kHz</span>
+          <span class="spec-val">2 kHz</span>
         </div>
         <div class="spec-item">
           <span class="spec-key">Test Material</span>
-          <span class="spec-val">WAAM Sample with manufactured discontinuities</span>
+          <span class="spec-val">Aluminium with 2 mm deep milled slots; WAAM samples with holes drilled 1–2 mm below the surface</span>
         </div>
       </div>
     </div>
@@ -360,29 +360,29 @@
         <div class="step">
           <span class="step-num">1</span>
           <div>
-            <div class="step-title">Coil Design</div>
-            <div class="step-desc">Calculated the optimal number of turns and wire gauge to achieve the target inductance for the operating frequency range of 2–3 kHz. Coil geometry balanced sensitivity against spatial resolution.</div>
+            <div class="step-title">Probe Geometry</div>
+            <div class="step-desc">Sized the probe from published weld bead measurements, using a bead about 7 mm wide and 3 mm high. A 7 mm air gap leaves room for the bead, so the probe does not have to touch it.</div>
           </div>
         </div>
         <div class="step">
           <span class="step-num">2</span>
           <div>
-            <div class="step-title">Circuit Design — Wheatstone Bridge</div>
-            <div class="step-desc">Implemented a <strong>Wheatstone Bridge</strong> circuit to null the probe baseline and maximise sensitivity to small impedance changes caused by subsurface or surface defects.</div>
+            <div class="step-title">Coil Configuration</div>
+            <div class="step-desc">Compared three coil configurations from the literature and chose the one with 100 excitation turns and 20 sensing turns. The two sensing coils are wound in <strong>opposite directions</strong>, so their signals should cancel unless a defect disturbs one side. We chose 2 kHz because it gives a skin depth of about 2.19 mm in aluminium.</div>
           </div>
         </div>
         <div class="step">
           <span class="step-num">3</span>
           <div>
             <div class="step-title">FEMM Simulation</div>
-            <div class="step-desc">Used <strong>FEMM</strong> to simulate magnetic field density distribution and predict how induced eddy currents would interact with a theoretical surface crack — validating coil geometry before fabrication.</div>
+            <div class="step-desc">Modelled the excitation coil over an aluminium slab in <strong>FEMM</strong>, with a 0.8 × 0.7 mm defect placed 1 mm below the surface. The model was 2D and left out the sensing coils. It suggested that defects could be detected up to 4 mm deep.</div>
           </div>
         </div>
         <div class="step">
           <span class="step-num">4</span>
           <div>
-            <div class="step-title">Physical Testing & Calibration</div>
-            <div class="step-desc">Created calibration blocks with artificial defects (slits of varying depth) to verify probe sensitivity. Mapped the impedance plane to characterise defect vs. liftoff signal separation.</div>
+            <div class="step-title">Build & Testing</div>
+            <div class="step-desc">Printed the core, wound the coils and tested the probe on aluminium blocks and WAAM samples with artificial defects. We read the results from the impedance signal.</div>
           </div>
         </div>
       </div>
@@ -393,8 +393,8 @@
 <!-- RESULTS IMAGE -->
 <div class="w" style="padding-top:3rem; padding-bottom:3rem; border-bottom:1px solid var(--line)">
   <div class="img-block reveal">
-    <img src="images/thumb_ect_graph.png" alt="FEMM contour plot showing eddy current penetration depth">
-    <div class="img-caption">Fig. 2 — FEMM contour plot showing eddy current penetration depth and magnetic flux distribution</div>
+    <img src="images/thumb_ect_graph.png" alt="FEMM simulation of the excitation coil beside an aluminium slab containing a small defect">
+    <div class="img-caption">Fig. 2 — FEMM simulation of the excitation coil (left) and the eddy currents in the aluminium slab (right). The small square is the defect.</div>
   </div>
 </div>
 
@@ -405,16 +405,20 @@
       <div class="section-label">Results</div>
       <div class="results-list">
         <div class="result-item">
-          <span class="result-label">Defect detected</span>
-          <div class="result-desc"><strong>Surface flaws successfully identified</strong> on an aluminium test block. The probe reliably detected artificial slit defects across the calibrated frequency range.</div>
+          <span class="result-label">Defects not detected</span>
+          <div class="result-desc"><strong>The probe did not detect the milled slots in the aluminium blocks.</strong> The sensing coils were much wider than the slots, so they averaged the signal over a large area and the defect was lost in it. The simulation could not have shown this, because it did not include the sensing coils.</div>
         </div>
         <div class="result-item">
-          <span class="result-label">Liftoff mapped</span>
-          <div class="result-desc"><strong>Impedance plane curve characterised</strong> — demonstrating clear phase separation between liftoff signals and genuine defect signals, a key challenge in ECT practice.</div>
+          <span class="result-label">Lift-off signal</span>
+          <div class="result-desc"><strong>Clear and repeatable.</strong> The impedance changed each time the probe was lifted off the surface and returned to the baseline afterwards.</div>
         </div>
         <div class="result-item">
           <span class="result-label">Edge effect</span>
-          <div class="result-desc"><strong>Signal distortion near workpiece edges characterised</strong> — establishing a measurable dead zone limit and informing practical probe positioning guidelines.</div>
+          <div class="result-desc"><strong>Clearly visible.</strong> The signal dropped sharply at the edges of the sample, as expected when only one of the two sensing coils is still over the metal.</div>
+        </div>
+        <div class="result-item">
+          <span class="result-label">Next version</span>
+          <div class="result-desc"><strong>Much smaller sensing coils</strong> come first, with a better balance between the number of turns and the coil size. Digital signal processing would then help to reduce the noise from surface roughness and uneven winding.</div>
         </div>
       </div>
     </div>
