@@ -270,7 +270,7 @@
   <h1 class="hero-title">Automated<br><em>Spice Dispenser</em></h1>
   <div class="hero-bottom">
     <p class="hero-summary">
-      ME 407 mechanical design capstone: a compact automated spice dispenser with <strong>eight removable cartridges</strong>, auger-based dispensing, <strong>load-cell mass feedback</strong>, recipe storage, and safety interlocks. Design completed; prototype validation planned.
+      ME 407 mechanical design capstone: a compact automated spice dispenser with <strong>eight removable cartridges</strong>, auger-based dispensing, <strong>load-cell mass feedback</strong>, recipe storage, and safety interlocks. A prototype of the design was built and passed 20 of its 24 tests.
     </p>
     <div class="hero-stats">
       <div class="stat-item">
@@ -306,7 +306,7 @@
         <div class="prose reveal">
           <p>Spices are used constantly in kitchens, food-science laboratories, and small-scale catering, where seasoning often needs to be <strong>repeated with consistent amounts</strong>. Manual spooning or shaking is time-consuming, operator-dependent, and prone to cross-contamination when several spices are handled in sequence.</p>
           <p>Commercial dispensers exist, but many target large-scale use, rely on proprietary capsules, or can't easily be customised for educational prototyping. The goal was a <strong>compact, low-cost automated dispenser</strong> that stores multiple spices separately and dispenses a selected amount in a controlled, repeatable way.</p>
-          <p>The project followed a full design workflow: literature survey, requirement definition, functional decomposition, concept generation, weighted concept selection, detailed design calculations, control-system planning, manufacturing planning, sustainability review, and verification test planning.</p>
+          <p>The project followed a full design workflow: literature survey, requirement definition, functional decomposition, concept generation, weighted concept selection, detailed design calculations, control-system planning, manufacturing planning, sustainability review, and finally building and testing a prototype.</p>
         </div>
         <div class="specs-grid reveal" style="margin-top:2.5rem">
           <div class="spec-item"><span class="spec-key">Course</span><span class="spec-val">ME 407 — Mechanical Engineering Design</span></div>
@@ -523,8 +523,9 @@
       <div class="section-label">Manufacturing &amp; Verification</div>
       <div>
         <div class="prose reveal">
-          <p>Custom polymer parts, including the <strong>auger and cartridge components</strong>, are planned for <strong>FDM printing</strong>. Motors, electronics, the load cell, and fasteners are purchased, and the unit is assembled manually. The report includes working drawings, route sheets, a make/buy plan, and a preliminary bill of materials.</p>
-          <p>A verification test plan covers storage volume, dimensions, mass, dispensing throughput and accuracy, power consumption, safety, maintainability, and hygiene. <strong>Per-spice calibration, load-cell vibration filtering, final mass measurement, and prototype validation</strong> are essential before real use.</p>
+          <p>Custom polymer parts, including the <strong>auger and cartridge components</strong>, were made by <strong>FDM printing</strong>. The final CAD split the machine into <strong>13 parts</strong> that could be printed and bolted together, with a base for the load sensor, the spice containers, a housing for the electronics, and the dispensing mechanism. Motors, electronics, the load cell, and fasteners were purchased. The report includes working drawings, route sheets, a make/buy plan, and a preliminary bill of materials.</p>
+          <p>The prototype went through <strong>24 tests and passed 20</strong>, including a 5 cm drop test. The four failures came from cumin, ground coriander, and oregano, which jammed in the auger or did not dispense. Changing the clearance, the screw pitch, and the inner shaft did little to fix this. Whole black pepper flowed well, but its dispensed weight was less accurate. The next version would need <strong>a separate anti-jam mechanism</strong>, such as a small vibration motor.</p>
+          <p>The report below was written before these tests, so it still describes them as future work.</p>
         </div>
       </div>
     </div>
@@ -550,8 +551,8 @@
           <div class="result-desc"><strong>Preliminary FEA showed low deformation and stress</strong> for the housing and full assembly under static loading.</div>
         </div>
         <div class="result-item">
-          <span class="result-val">Design complete</span>
-          <div class="result-desc"><strong>Prototype manufacturing and verification are the next stage</strong>, following the planned test procedures.</div>
+          <span class="result-val">20 of 24</span>
+          <div class="result-desc"><strong>Prototype tests passed.</strong> The four failures came from spices that jammed in the auger or did not dispense.</div>
         </div>
       </div>
     </div>
@@ -565,7 +566,7 @@
       <div class="section-label">Team</div>
       <div>
         <div class="prose reveal" style="margin-bottom:2rem">
-          <p>As a member of a seven-person capstone team, I contributed to the mechanical design and documentation of the dispenser. The project involved requirement definition, concept evaluation, detailed design calculations, CAD/FEA interpretation, manufacturing planning, control-system planning, and final report preparation.</p>
+          <p>As a member of a seven-person capstone team, I created or modified almost every CAD part in Siemens NX, ran the static structural analysis in ANSYS, programmed the load cell, and made the web app. I also led the team workshops and opened the final presentation. The requirements, concept evaluation, detailed layout, and final report were shared work across the team.</p>
         </div>
         <div class="team-grid reveal">
           <div class="team-member">Abdülhamid Sariyüce</div>
@@ -591,9 +592,9 @@
     <div class="section-row">
       <div class="section-label">Downloads</div>
       <div class="doc-links reveal">
-        <a href="project_pdfs/ME407_Final_Report_Group_S1.pdf" class="download-link" target="_blank">↓ &nbsp; Full Project Report (PDF)</a>
-        <a href="project_pdfs/ME407_Final_Report_Group_S1.pdf#page=37" class="download-link secondary" target="_blank">Engineering drawings (p. 37)</a>
-        <a href="project_pdfs/ME407_Final_Report_Group_S1.pdf#page=43" class="download-link secondary" target="_blank">Electronics schematic (p. 43)</a>
+        <a href="project-pdfs/ME407_Final_Report_Group_S1.pdf" class="download-link" target="_blank">↓ &nbsp; Full Project Report (PDF)</a>
+        <a href="project-pdfs/ME407_Final_Report_Group_S1.pdf#page=37" class="download-link secondary" target="_blank">Engineering drawings (p. 37)</a>
+        <a href="project-pdfs/ME407_Final_Report_Group_S1.pdf#page=43" class="download-link secondary" target="_blank">Electronics schematic (p. 43)</a>
       </div>
     </div>
   </div>
